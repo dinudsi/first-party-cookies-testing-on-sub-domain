@@ -1,0 +1,15 @@
+checkout.support {
+	tls checkout.support+1.pem checkout.support+1-key.pem
+	handle_path /shared/* {
+		reverse_proxy localhost:8003
+	}
+	reverse_proxy localhost:8002
+}
+
+retailer.checkout.support {
+	tls checkout.support+1.pem checkout.support+1-key.pem
+	handle_path /shared/* {
+		reverse_proxy localhost:8003
+	}
+	reverse_proxy localhost:8001
+}

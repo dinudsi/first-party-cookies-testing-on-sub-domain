@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>retailer.checkout.support Cookie Harness</title>
+    <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero">
+            <p class="eyebrow">Cookie Visibility Harness</p>
+            <h1>retailer.checkout.support</h1>
+            <p class="lede">
+                This page records the current browser/app in a host-only cookie and in a
+                parent-domain cookie scoped to <code>checkout.support</code>.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Actions</h2>
+            <div class="actions">
+                <button id="recordVisitBtn" class="button">Record Visit On This Page</button>
+                <button id="refreshBtn" class="button button-secondary">Refresh Report</button>
+                <button id="visitOtherBtn" class="button button-secondary">Open checkout.support</button>
+                <button id="copySummaryBtn" class="button button-secondary">Copy Summary JSON</button>
+                <button id="clearHostBtn" class="button button-danger">Clear This Host Cookie</button>
+                <button id="clearSharedBtn" class="button button-danger">Clear Shared Cookie</button>
+            </div>
+            <p class="note">
+                For each browser/app under test: visit this page, record the visit, open the other page,
+                record the visit there, then return here and refresh the report.
+            </p>
+        </section>
+
+        <section class="grid">
+            <article class="card">
+                <h2>Interpretation</h2>
+                <ul class="plain-list">
+                    <li><strong>Other host-only cookie visible</strong>: should stay <code>No</code>. If it becomes <code>Yes</code>, that would be unexpected.</li>
+                    <li><strong>Shared site cookie has other-page entry</strong>: this is the key cross-page result for <code>checkout.support</code> and <code>retailer.checkout.support</code>.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>Visibility Report</h2>
+                <div id="report" class="report"></div>
+            </article>
+        </section>
+
+        <section class="grid">
+            <article class="card">
+                <h2>Current Environment</h2>
+                <pre id="environment" class="data-block"></pre>
+            </article>
+
+            <article class="card">
+                <h2>Cookie Store Snapshot</h2>
+                <pre id="cookieStore" class="data-block"></pre>
+            </article>
+        </section>
+
+        <section class="grid">
+            <article class="card">
+                <h2>This Host Log</h2>
+                <pre id="hostLog" class="data-block"></pre>
+            </article>
+
+            <article class="card">
+                <h2>Shared Site Log</h2>
+                <pre id="sharedLog" class="data-block"></pre>
+            </article>
+        </section>
+
+        <section class="card">
+            <h2>Summary JSON</h2>
+            <pre id="summary" class="data-block"></pre>
+        </section>
+    </main>
+
+    <script>
+        window.PAGE_CONFIG = {
+            pageHost: "retailer.checkout.support",
+            pageLabel: "retailer.checkout.support",
+            otherHost: "checkout.support",
+            otherUrl: "https://checkout.support",
+            hostCookieName: "retailer_checkout_support_host_log",
+            otherHostCookieName: "checkout_support_host_log",
+            sharedCookieName: "checkout_support_site_log",
+            sharedCookieDomain: "checkout.support"
+        };
+    </script>
+    <script src="/shared/test-harness.js"></script>
+</body>
+</html>

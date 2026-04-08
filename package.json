@@ -1,0 +1,32 @@
+{
+  "name": "cookie-cross-domain-test",
+  "version": "1.0.0",
+  "description": "Comprehensive testing suite for cookie cross-domain accessibility across different browsers and operating systems",
+  "main": "test-script.js",
+  "scripts": {
+    "start-checkout": "cd checkout-support && python3 -m http.server 8002",
+    "start-retailer": "cd retailer-checkout-support && python3 -m http.server 8001",
+    "start-shared": "cd shared && python3 -m http.server 8003",
+    "start-both": "concurrently \"npm run start-checkout\" \"npm run start-retailer\" \"npm run start-shared\""
+  },
+  "keywords": [
+    "cookies",
+    "cross-domain",
+    "testing",
+    "privacy",
+    "browser-testing",
+    "device-identification"
+  ],
+  "author": "Cookie Testing Suite",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
