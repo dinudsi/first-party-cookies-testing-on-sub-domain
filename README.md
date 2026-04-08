@@ -15,6 +15,12 @@ That distinction matters:
 - the other page should **not** be able to read a host-only cookie from its counterpart
 - the other page **may** be able to read the shared `Domain=checkout.support` cookie if the browser/app allows same-site subdomain cookie sharing
 
+## Demo Video
+
+<video src="https://github.com/user-attachments/assets/demo-video.mp4" controls width="800">
+  Your browser does not support the video tag.
+</video>
+
 ## Local run
 
 1. Start the static file servers:
